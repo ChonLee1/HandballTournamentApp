@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HandballTournamentApp.Views.MatchDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Match Detail">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Scheduled:" FontAttributes="Bold" />
+            <Label x:Name="DateLabel" FontSize="18" />
+
+            <Label Text="Home Team:" FontAttributes="Bold" />
+            <Label x:Name="HomeTeamLabel" FontSize="18" />
+
+            <Label Text="Away Team:" FontAttributes="Bold" />
+            <Label x:Name="AwayTeamLabel" FontSize="18" />
+
+            <Label Text="Score:" FontAttributes="Bold" />
+            <Label x:Name="ScoreLabel" FontSize="18" />
+
+            <Label Text="Status:" FontAttributes="Bold" />
+            <Label x:Name="StatusLabel" FontSize="18" />
+
+            <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
+                <Button Text="✏️ Edit" Clicked="OnEditClicked" />
+                <Button Text="↩️ Back" Clicked="OnBackClicked" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

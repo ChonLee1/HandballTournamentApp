@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HandballTournamentApp.Views.TournamentListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Turnaje">
+
+    <Grid Margin="20" RowSpacing="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Stroke="#212121" StrokeThickness="1" StrokeShape="Rectangle">
+            <Grid Padding="10" RowDefinitions="Auto,*">
+                <Label Text="Zoznam turnajov" 
+                       FontSize="24" 
+                       HorizontalOptions="Center"
+                       Margin="0,10,0,20" />
+
+                <CollectionView Grid.Row="1" 
+                               x:Name="TournamentsView"
+                               SelectionMode="Single"
+                               SelectionChanged="OnTournamentSelected">
+                    <CollectionView.EmptyView>
+                        <Label Text="Žiadne turnaje nie sú k dispozícii" 
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center" 
+                               TextColor="Gray" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5" Padding="10" BorderColor="LightGray">
+                                <Label Text="{Binding Name}" FontSize="18" />
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Border>
+
+        <StackLayout Grid.Column="1" Margin="20,0,0,0" Spacing="20" VerticalOptions="Start">
+            <Button Text="Pridať turnaj" 
+                    FontSize="18"
+                    HeightRequest="60"
+                    Clicked="OnAddClicked" />
+
+            <Button Text="Obnoviť" 
+                    FontSize="18"
+                    HeightRequest="60"
+                    Clicked="OnRefreshClicked" />
+        </StackLayout>
+    </Grid>
+</ContentPage>

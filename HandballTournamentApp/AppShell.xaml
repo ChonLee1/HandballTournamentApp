@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:HandballTournamentApp.Views"
+    x:Class="HandballTournamentApp.AppShell">
+
+    <!-- Flyout (sidebar / hamburger) položky -->
+  <FlyoutItem Title="Tournaments" Icon="tournament.png" Route="Tournaments">
+    <ShellContent
+      Title="Tournaments"
+      ContentTemplate="{DataTemplate views:TournamentListPage}"
+      Route="TournamentListPage" />
+  </FlyoutItem>
+
+  <FlyoutItem Title="Teams" Icon="team.png" Route="Teams">
+    <ShellContent
+      Title="Teams"
+      ContentTemplate="{DataTemplate views:TeamListPage}"
+      Route="TeamListPage" />
+  </FlyoutItem>
+
+  <FlyoutItem Title="Players" Icon="player.png" Route="Players">
+    <ShellContent
+      Title="Players"
+      ContentTemplate="{DataTemplate views:PlayerListPage}"
+      Route="PlayerListPage" />
+  </FlyoutItem>
+
+</Shell>

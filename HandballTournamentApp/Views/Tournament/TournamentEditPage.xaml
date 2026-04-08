@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HandballTournamentApp.Views.TournamentEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Edit Tournament">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+
+            <Label Text="Name:" FontAttributes="Bold" />
+            <Entry x:Name="NameEntry"
+             Placeholder="Tournament Name" />
+
+
+            <Label Text="Format:" FontAttributes="Bold" />
+            <Entry x:Name="FormatEntry"
+             Placeholder="e.g. Round Robin" />
+
+
+            <Label Text="Teams:" FontAttributes="Bold" />
+            <CollectionView
+        x:Name="TeamsCollectionView"
+        SelectionMode="Multiple"
+        HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="8" Margin="4" CornerRadius="6" HasShadow="True">
+                            <Label Text="{Binding Name}" />
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+   
+            <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
+                <Button Text="💾 Save"   Clicked="OnSaveClicked" />
+                <Button Text="❌ Cancel" Clicked="OnCancelClicked" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

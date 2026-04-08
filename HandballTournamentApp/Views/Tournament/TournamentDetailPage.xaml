@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HandballTournamentApp.Views.TournamentDetailPage"
+             Title="Turnaj">
+
+    <Grid Margin="20" RowDefinitions="Auto,*">
+        <Label x:Name="PageTitleLabel" 
+               Grid.Row="0"
+               Text="NÁZOV TURNAJA"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,0,0,20"/>
+
+
+        <Grid Grid.Row="1" ColumnDefinitions="1*,2*">
+
+            <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" Margin="0,0,10,0">
+                <Label Grid.Row="0" 
+            Text="ZOZNAM TÍMOV" 
+            FontSize="18" 
+            FontAttributes="Bold"
+            Margin="0,0,0,10"/>
+
+                <Border Grid.Row="1"
+            Stroke="#333333"
+            StrokeThickness="1">
+                    <CollectionView x:Name="TeamsView"
+                       SelectionMode="Single"
+                       SelectionChanged="OnTeamSelected">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="10">
+                                    <Label Text="{Binding Name}" 
+                                FontSize="16" 
+                                VerticalOptions="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <HorizontalStackLayout Grid.Row="2" 
+                       Spacing="10" 
+                       Margin="0,10,0,0"
+                       HorizontalOptions="Start">
+                    <Button Text="PRIDAJ" 
+                        HeightRequest="40" 
+                        WidthRequest="100"
+                        Clicked="OnAddTeamClicked"/>
+                    <Button x:Name="EditTeamButton"
+                        Text="UPRAVIŤ" 
+                        HeightRequest="40" 
+                        WidthRequest="100"
+                        Clicked="OnEditTeamClicked"
+                        IsEnabled="False"/>
+                    <Button x:Name="RemoveTeamButton"
+                        Text="ODSTRÁŇ" 
+                        HeightRequest="40" 
+                        WidthRequest="100"
+                        IsEnabled="False"
+                        Clicked="OnRemoveTeamClicked"/>
+                </HorizontalStackLayout>
+            </Grid>
+
+            <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Margin="10,0,0,0">
+
+                <Grid Grid.Row="0" RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,0,0,20">
+                    <Label Grid.Row="0" 
+                           Text="ÚDAJE TÍMU" 
+                           FontSize="18" 
+                           FontAttributes="Bold"
+                           Margin="0,0,0,10"/>
+
+                    <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="0,5">
+                        <Label Grid.Column="0" Text="Názov:" FontAttributes="Bold" Margin="0,0,10,0"/>
+                        <Label Grid.Column="1" x:Name="TeamNameLabel" Text="(žiadny tím)"/>
+                    </Grid>
+
+                    <Grid Grid.Row="2" ColumnDefinitions="Auto,*" Margin="0,5">
+                        <Label Grid.Column="0" Text="Krajina:" FontAttributes="Bold" Margin="0,0,10,0"/>
+                        <Label Grid.Column="1" x:Name="TeamCountryLabel"/>
+                    </Grid>
+
+                    <Grid Grid.Row="3" ColumnDefinitions="Auto,*" Margin="0,5">
+                        <Label Grid.Column="0" Text="Logo:" FontAttributes="Bold" Margin="0,0,10,0"/>
+                        <Label Grid.Column="1" x:Name="TeamLogoLabel"/>
+                    </Grid>
+                </Grid>
+
+                <Grid Grid.Row="1" RowDefinitions="Auto,*">
+                    <Label Grid.Row="0" 
+                           Text="ZOZNAM ZÁPASOV" 
+                           FontSize="18" 
+                           FontAttributes="Bold"
+                           Margin="0,0,0,10"/>
+
+                    <Border Grid.Row="1"
+                           Stroke="#333333"
+                           StrokeThickness="1">
+                        <CollectionView x:Name="MatchesView"
+                                       SelectionMode="Single"
+                                       SelectionChanged="OnMatchSelected">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="10" RowDefinitions="Auto,Auto">
+
+                                        <Label Grid.Row="0" 
+                                           Text="{Binding ScheduleAt, StringFormat='{0:dd.MM.yyyy}'}"
+                                           HorizontalOptions="Center" />
+
+                                        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,*">
+                                            <Label Grid.Column="0" 
+                                               Text="{Binding HomeTeam.Name}"
+                                               HorizontalOptions="End" />
+
+                                            <Label Grid.Column="1" 
+                                               Text="{Binding ScoreText}"
+                                               Margin="10,0" />
+
+                                            <Label Grid.Column="2" 
+                                               Text="{Binding AwayTeam.Name}"
+                                               HorizontalOptions="Start" />
+                                        </Grid>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Border>
+                </Grid>
+
+                <HorizontalStackLayout Grid.Row="2" 
+                                     Spacing="10" 
+                                     Margin="0,10,0,0"
+                                     HorizontalOptions="Start">
+                    <Button Text="PRIDAJ" 
+                            HeightRequest="40" 
+                            WidthRequest="100"
+                            Clicked="OnAddMatchClicked"/>
+                    <Button x:Name="RemoveMatchButton"
+                            Text="ODSTRÁŇ" 
+                            HeightRequest="40" 
+                            WidthRequest="100"
+                            Clicked="OnRemoveMatchClicked"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

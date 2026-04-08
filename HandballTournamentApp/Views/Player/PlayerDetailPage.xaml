@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HandballTournamentApp.Views.PlayerDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Player Detail">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Image
+        x:Name="PhotoImage"
+        Aspect="AspectFill"
+        HeightRequest="200"
+        WidthRequest="200"
+        HorizontalOptions="Center" />
+
+            <Label Text="Name:" FontAttributes="Bold" />
+            <Label x:Name="NameLabel" FontSize="18" />
+
+            <Label Text="Position:" FontAttributes="Bold" />
+            <Label x:Name="PositionLabel" FontSize="18" />
+
+            <Label Text="Team ID:" FontAttributes="Bold" />
+            <Label x:Name="TeamLabel" FontSize="18" />
+
+            <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
+                <Button Text="✏️ Edit" Clicked="OnEditClicked" />
+                <Button Text="↩️ Back" Clicked="OnBackClicked" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

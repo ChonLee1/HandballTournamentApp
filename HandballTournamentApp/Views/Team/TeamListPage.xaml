@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HandballTournamentApp.Views.TeamListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Teams">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+
+        <Button Text="Refresh" Clicked="OnRefreshClicked" />
+
+        <CollectionView
+            x:Name="TeamsView"
+            SelectionMode="Single"
+            SelectionChanged="OnTeamSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="4" Padding="8" CornerRadius="6">
+                        <Label Text="{Binding Name}" FontSize="18" />
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout HorizontalOptions="End" Spacing="8">
+            <Button 
+                x:Name="EditButton"
+                Text="✏️ Edit" 
+                IsEnabled="False"
+                Clicked="OnEditClicked" />
+            <Button 
+                x:Name="DeleteButton"
+                Text="🗑️ Delete" 
+                IsEnabled="False"
+                Clicked="OnDeleteClicked" />
+            <Button 
+                Text="➕ Add Team" 
+                Clicked="OnAddClicked" />
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

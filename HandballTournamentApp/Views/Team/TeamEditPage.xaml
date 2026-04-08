@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HandballTournamentApp.Views.TeamEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Edit Team">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label Text="Name:" FontAttributes="Bold" />
+            <Entry x:Name="NameEntry" Placeholder="Team Name" />
+
+            <Label Text="Country:" FontAttributes="Bold" />
+            <Entry x:Name="CountryEntry" Placeholder="Country" />
+
+            <Label Text="Logo Path:" FontAttributes="Bold" />
+            <Entry x:Name="ImagePathEntry" Placeholder="C:\Images\logo.png" />
+            
+            <VerticalStackLayout Spacing="15" Margin="0,20,0,0">
+                <Label Text="ZOZNAM HRÁČOV" 
+           FontSize="18" 
+           FontAttributes="Bold"/>
+
+                <Border Stroke="#333333"
+            StrokeThickness="1">
+                    <CollectionView x:Name="PlayersCollectionView"
+                       SelectionMode="Single"
+                       HeightRequest="200"
+                       SelectionChanged="OnPlayerSelected">
+                        <CollectionView.EmptyView>
+                            <Label Text="Žiadni hráči nie sú k dispozícii" 
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center" 
+                       TextColor="Gray" />
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="10" ColumnDefinitions="*,Auto">
+                                    <Label Grid.Column="0" 
+                               Text="{Binding Name}" 
+                               VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" 
+                               Text="{Binding Position}" 
+                               VerticalOptions="Center"
+                               FontSize="14"
+                               TextColor="Gray"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <HorizontalStackLayout Spacing="10" 
+                         HorizontalOptions="Start">
+                    <Button Text="PRIDAJ" 
+                HeightRequest="40" 
+                WidthRequest="100"
+                Clicked="OnAddPlayerClicked"/>
+                    <Button Text="UPRAVIŤ" 
+                HeightRequest="40" 
+                WidthRequest="100"
+                IsEnabled="{Binding IsPlayerSelected}"
+                Clicked="OnEditPlayerClicked"/>
+                    <Button Text="ODSTRÁŇ" 
+                HeightRequest="40" 
+                WidthRequest="100"
+                IsEnabled="{Binding IsPlayerSelected}"
+                Clicked="OnRemovePlayerClicked"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Spacing="16" HorizontalOptions="Center">
+                <Button Text="💾 Save" Clicked="OnSaveClicked" />
+                <Button Text="❌ Cancel" Clicked="OnCancelClicked" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

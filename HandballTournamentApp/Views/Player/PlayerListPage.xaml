@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HandballTournamentApp.Views.PlayerListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Players">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+
+
+        <Button
+            Text="Refresh"
+            Clicked="OnRefreshClicked" />
+
+        <CollectionView
+            x:Name="PlayersView"
+            SelectionMode="Single"
+            SelectionChanged="OnPlayerSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="4" Padding="8" CornerRadius="6" HasShadow="True">
+                        <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+
+                            <Image
+                                Source="{Binding PhotoPath}"
+                                Aspect="AspectFill"
+                                HeightRequest="40"
+                                WidthRequest="40"
+                                Grid.RowSpan="2" />
+
+                            <Label
+                                Grid.Column="1"
+                                Grid.Row="0"
+                                Text="{Binding Name}"
+                                FontSize="18" />
+
+                            <Label
+                                Grid.Column="1"
+                                Grid.Row="1"
+                                Text="{Binding Position}"
+                                FontSize="14"
+                                TextColor="Gray" />
+
+                            <Label
+                                Grid.Column="2"
+                                Grid.Row="0"
+                                Grid.RowSpan="2"
+                                Text="{Binding TeamId}"
+                                FontSize="14"
+                                HorizontalOptions="End"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button 
+                Grid.Column="0"
+                Text="👁️ View Details" 
+                Clicked="OnViewDetailsClicked" />
+
+            <Button 
+                Grid.Column="1"
+                Text="✏️ Edit" 
+                Clicked="OnEditSelectedClicked" />
+
+            <Button 
+                Grid.Column="2"
+                Text="🗑️ Delete" 
+                Clicked="OnDeleteSelectedClicked" />
+        </Grid>
+
+        <Button
+            Text="➕ Add Player"
+            Clicked="OnAddClicked"
+            HorizontalOptions="End" />
+    </VerticalStackLayout>
+</ContentPage>
